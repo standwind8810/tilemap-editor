@@ -1,75 +1,46 @@
-# React + TypeScript + Vite
+# tilemap-editor
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+2D ゲームのマップ（タイルマップ）をマウスで描き、JSON で保存・読み込みできる Web エディタです。TypeScript と React で作っています。
 
-Currently, two official plugins are available:
+作ったマップは、別に作る予定の C++ の 2D ゲームで読み込んで遊べるようにします。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+> 作成中です。今は土台（ビルド・テスト・CI の設定）だけがあります。
 
-## React Compiler
+## 使っている技術
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- TypeScript
+- React
+- Vite（開発サーバーとビルド）
+- Vitest（テスト）
+- ESLint（lint）
+- Prettier（整形）
+- GitHub Actions（CI）
 
-## Expanding the ESLint configuration
+## 必要なもの
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Node.js 26
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 動かし方
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+git clone https://github.com/standwind8810/tilemap-editor.git
+cd tilemap-editor
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+ブラウザで http://localhost:5173/ を開きます。
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## コマンド
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+| コマンド               | 内容                                                                 |
+| ---------------------- | -------------------------------------------------------------------- |
+| `npm run dev`          | 開発サーバーを起動する。保存するとすぐ画面に反映される               |
+| `npm run build`        | 型チェックをしてから、公開用のファイルを `dist/` に作る              |
+| `npm run preview`      | `build` で作った `dist/` を、公開したときと同じ形でブラウザで見る    |
+| `npm run lint`         | ESLint で、バグにつながりそうな書き方がないか調べる                  |
+| `npm run typecheck`    | `tsc -b` で型が合っているか調べる（ファイルは作らない）              |
+| `npm test`             | Vitest でテストを1回実行する（CI で使う）                            |
+| `npm run test:watch`   | Vitest でテストを実行し、保存するたびに自動でもう一度実行する        |
+| `npm run format`       | Prettier で全ファイルの見た目を整え、書き換える                      |
+| `npm run format:check` | Prettier で見た目が整っているか調べるだけ。書き換えない（CI で使う） |
