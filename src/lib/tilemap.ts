@@ -15,3 +15,18 @@ export function createMap(width: number, height: number): TileMap {
     ),
   };
 }
+
+export function setTile(
+  map: TileMap,
+  x: number,
+  y: number,
+  tile: TileId,
+): TileMap {
+  return {
+    width: map.width,
+    height: map.height,
+    tiles: map.tiles.map((row, j) =>
+      j === y ? row.map((v, i) => (i === x ? tile : v)) : row,
+    ),
+  };
+}
