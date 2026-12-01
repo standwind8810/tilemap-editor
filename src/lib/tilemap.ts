@@ -22,6 +22,9 @@ export function setTile(
   y: number,
   tile: TileId,
 ): TileMap {
+  if (x < 0 || x >= map.width || y < 0 || y >= map.height) {
+    return map;
+  }
   return {
     width: map.width,
     height: map.height,

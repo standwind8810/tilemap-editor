@@ -37,4 +37,10 @@ describe("setTile", () => {
       [0, 0, 5],
     ]);
   });
+  test("範囲外のとき、元のマップと同じ", () => {
+    const map = createMap(3, 2);
+    expect(setTile(map, 3, 0, 5)).toBe(map);
+    expect(setTile(map, -1, 0, 5)).toBe(map);
+    expect(setTile(map, 0, 2, 5)).toBe(map);
+  });
 });
