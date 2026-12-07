@@ -1,22 +1,12 @@
 import { createMap, setTile } from "./lib/tilemap";
+import { MapView } from "./components/MapView";
 
 function App() {
-  const tilemap = createMap(10, 8);
-  const tiles = setTile(tilemap, 0, 0, 1).tiles;
+  const map = setTile(createMap(10, 8), 0, 0, 1);
   return (
     <div>
       <h1>Tilemap Editor</h1>
-      <div>
-        {tiles.map((row, y) => (
-          <div key={y} className="row">
-            {row.map((tile, x) => (
-              <div key={x} className={tile === 0 ? "cell" : "cell filled"}>
-                {tile}
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
+      <MapView map={map} />
     </div>
   );
 }
