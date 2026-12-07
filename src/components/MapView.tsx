@@ -1,13 +1,12 @@
 import { useState } from "react";
-import { createMap, setTile } from "../lib/tilemap";
+import type { TileMap } from "../lib/tilemap";
 
 interface MapViewProps {
-  width: number;
-  height: number;
+  map: TileMap;
+  onPaint: (x: number, y: number) => void;
 }
 
-export function MapView({ width, height }: MapViewProps) {
-  const [map, setMap] = useState(() => createMap(width, height));
+export function MapView({ map, onPaint }: MapViewProps) {
   const [isPressing, setIsPressing] = useState(false);
 
   return (
@@ -20,14 +19,14 @@ export function MapView({ width, height }: MapViewProps) {
           {row.map((tile, x) => (
             <div
               key={x}
-              className={tile === 0 ? "cell" : "cell filled"}
+              className={`cell tile-${tile}`}
               onMouseDown={() => {
-                setMap(setTile(map, x, y, 1));
                 setIsPressing(true);
+                onPaint(x, y);
               }}
               onMouseEnter={() => {
                 if (isPressing) {
-                  setMap(setTile(map, x, y, 1));
+                  onPaint(x, y);
                 }
               }}
             >

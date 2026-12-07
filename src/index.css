@@ -7,6 +7,19 @@
   border: 1px solid #ccc;
   user-select: none;
 }
-.filled {
+.tile-1 {
+  background: #6ab04c;
+}
+.tile-2 {
   background: #4a90d9;
+}
+.tile-3 {
+  background: #8a8a8a;
+}
+.palette-button {
+  width: 32px;
+  height: 32px;
+}
+.selected {
+  border: 3px solid #333;
 }
