@@ -19,7 +19,7 @@ export function MapView({ map, onPaint }: MapViewProps) {
           {row.map((tile, x) => (
             <div
               key={x}
-              className={tile === 0 ? "cell" : "cell filled"}
+              className={`cell tile-${tile}`}
               onMouseDown={() => {
                 setIsPressing(true);
                 onPaint(x, y);
