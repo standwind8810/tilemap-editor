@@ -16,3 +16,10 @@
 .tile-3 {
   background: #8a8a8a;
 }
+.palette-button {
+  width: 32px;
+  height: 32px;
+}
+.selected {
+  border: 3px solid #333;
+}
