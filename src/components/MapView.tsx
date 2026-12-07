@@ -11,7 +11,10 @@ export function MapView({ width, height }: MapViewProps) {
   const [isPressing, setIsPressing] = useState(false);
 
   return (
-    <div>
+    <div
+      onMouseUp={() => setIsPressing(false)}
+      onMouseLeave={() => setIsPressing(false)}
+    >
       {map.tiles.map((row, y) => (
         <div key={y} className="row">
           {row.map((tile, x) => (
