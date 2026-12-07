@@ -1,14 +1,17 @@
 import { createMap } from "./lib/tilemap";
 
 function App() {
-  const tilemap = createMap(10, 8);
-  const tilemap0 = tilemap.tiles[0] ?? [];
+  const tiles = createMap(10, 8).tiles;
   return (
     <div>
       <h1>Tilemap Editor</h1>
       <div>
-        {tilemap0.map((n, i) => (
-          <div key={i}>{n}</div>
+        {tiles.map((row, y) => (
+          <div key={y}>
+            {row.map((tile, x) => (
+              <div key={x}>{tile}</div>
+            ))}
+          </div>
         ))}
       </div>
     </div>
