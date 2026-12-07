@@ -8,6 +8,8 @@ interface MapViewProps {
 
 export function MapView({ width, height }: MapViewProps) {
   const [map, setMap] = useState(() => createMap(width, height));
+  const [isPressing, setIsPressing] = useState(false);
+
   return (
     <div>
       {map.tiles.map((row, y) => (
@@ -16,7 +18,15 @@ export function MapView({ width, height }: MapViewProps) {
             <div
               key={x}
               className={tile === 0 ? "cell" : "cell filled"}
-              onMouseDown={() => setMap(setTile(map, x, y, 1))}
+              onMouseDown={() => {
+                setMap(setTile(map, x, y, 1));
+                setIsPressing(true);
+              }}
+              onMouseEnter={() => {
+                if (isPressing) {
+                  setMap(setTile(map, x, y, 1));
+                }
+              }}
             >
               {tile}
             </div>
