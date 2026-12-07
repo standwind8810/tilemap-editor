@@ -1,0 +1,11 @@
+.row {
+  display: flex;
+}
+.cell {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ccc;
+}
+.filled {
+  background: #4a90d9;
+}
