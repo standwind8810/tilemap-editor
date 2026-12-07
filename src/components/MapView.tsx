@@ -1,17 +1,23 @@
-import type { TileMap } from "../lib/tilemap";
+import { useState } from "react";
+import { createMap, setTile } from "../lib/tilemap";
 
 interface MapViewProps {
-  map: TileMap;
+  width: number;
+  height: number;
 }
 
-export function MapView({ map }: MapViewProps) {
-  const tiles = map.tiles;
+export function MapView({ width, height }: MapViewProps) {
+  const [map, setMap] = useState(() => createMap(width, height));
   return (
     <div>
-      {tiles.map((row, y) => (
+      {map.tiles.map((row, y) => (
         <div key={y} className="row">
           {row.map((tile, x) => (
-            <div key={x} className={tile === 0 ? "cell" : "cell filled"}>
+            <div
+              key={x}
+              className={tile === 0 ? "cell" : "cell filled"}
+              onMouseDown={() => setMap(setTile(map, x, y, 1))}
+            >
               {tile}
             </div>
           ))}
