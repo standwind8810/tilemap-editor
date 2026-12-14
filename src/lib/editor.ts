@@ -1,4 +1,4 @@
-import { type TileMap, type TileId, createMap } from "./tilemap";
+import { type TileMap, type TileId, createMap, setTile } from "./tilemap";
 
 export interface EditorState {
   map: TileMap;
@@ -12,5 +12,21 @@ export function createInitialState(): EditorState {
   return {
     map: createMap(10, 8),
     selectedTile: 1,
+  };
+}
+
+export function editorReducer(
+  state: EditorState,
+  action: EditorAction,
+): EditorState {
+  if (action.type === "paint") {
+    return {
+      map: setTile(state.map, action.x, action.y, state.selectedTile),
+      selectedTile: state.selectedTile,
+    };
+  }
+  return {
+    map: state.map,
+    selectedTile: action.tile,
   };
 }
