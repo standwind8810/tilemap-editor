@@ -16,7 +16,7 @@ function App() {
   }
 
   function select(tile: TileId) {
-    dispatch({ type: "select", tile: tile });
+    dispatch({ type: "select", tile });
   }
 
   return (
