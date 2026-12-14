@@ -8,6 +8,7 @@ export interface EditorState {
 }
 
 export type EditorAction =
+  | { type: "startStroke" }
   | { type: "paint"; x: number; y: number }
   | { type: "select"; tile: TileId }
   | { type: "undo" }
@@ -26,12 +27,20 @@ export function editorReducer(
   state: EditorState,
   action: EditorAction,
 ): EditorState {
+  if (action.type === "startStroke") {
+    return {
+      map: state.map,
+      selectedTile: state.selectedTile,
+      past: [...state.past, state.map],
+      future: [],
+    };
+  }
   if (action.type === "paint") {
     return {
       map: setTile(state.map, action.x, action.y, state.selectedTile),
       selectedTile: state.selectedTile,
-      past: [...state.past, state.map],
-      future: [],
+      past: state.past,
+      future: state.future,
     };
   }
 

@@ -3,6 +3,19 @@ import { editorReducer, type EditorState } from "./editor";
 import { createMap } from "./tilemap";
 
 describe("editorReducer", () => {
+  test("描き始めると、今のマップが past に積まれて future は空になり、map は変わらない", () => {
+    const state: EditorState = {
+      map: createMap(3, 2),
+      selectedTile: 2,
+      past: [],
+      future: [createMap(3, 2)],
+    };
+    const result = editorReducer(state, { type: "startStroke" });
+    expect(result.past).toEqual([state.map]);
+    expect(result.future).toEqual([]);
+    expect(result.map).toBe(state.map);
+  });
+
   test("(1, 0) を塗ると、そのマスだけ選んでいる種類になり、selectedTile は変わらない", () => {
     const state: EditorState = {
       map: createMap(3, 2),
@@ -32,6 +45,18 @@ describe("editorReducer", () => {
     ]);
   });
 
+  test("(1, 0) を塗っても、past と future は変わらない", () => {
+    const state: EditorState = {
+      map: createMap(3, 2),
+      selectedTile: 2,
+      past: [],
+      future: [],
+    };
+    const result = editorReducer(state, { type: "paint", x: 1, y: 0 });
+    expect(result.past).toBe(state.past);
+    expect(result.future).toBe(state.future);
+  });
+
   test("3 を選ぶと、selectedTile が 3 になり、map は元と同じオブジェクトのまま", () => {
     const state: EditorState = {
       map: createMap(3, 2),
@@ -42,19 +67,6 @@ describe("editorReducer", () => {
     const result = editorReducer(state, { type: "select", tile: 3 });
     expect(result.selectedTile).toBe(3);
     expect(result.map).toBe(state.map);
-  });
-
-  test("(1, 0) を塗ると、塗る前のマップが past に積まれ、future は空になる", () => {
-    const state: EditorState = {
-      map: createMap(3, 2),
-      selectedTile: 2,
-      past: [],
-      future: [createMap(3, 2)],
-    };
-    const result = editorReducer(state, { type: "paint", x: 1, y: 0 });
-    expect(result.past.length).toBe(1);
-    expect(result.past[0]).toBe(state.map);
-    expect(result.future).toEqual([]);
   });
 
   test("past が1つあるときに元に戻すと、そのマップに戻り、戻す前のマップが future に積まれる", () => {
