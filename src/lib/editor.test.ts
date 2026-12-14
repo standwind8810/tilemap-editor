@@ -81,4 +81,29 @@ describe("editorReducer", () => {
     const result = editorReducer(state, { type: "undo" });
     expect(result).toBe(state);
   });
+
+  test("元に戻してからやり直すと、元に戻す前のマップに戻る", () => {
+    const pastMap = createMap(3, 2);
+    const state: EditorState = {
+      map: createMap(3, 2),
+      selectedTile: 2,
+      past: [pastMap],
+      future: [],
+    };
+    const result = editorReducer(editorReducer(state, { type: "undo" }), {
+      type: "redo",
+    });
+    expect(result.map).toBe(state.map);
+  });
+
+  test("future が空のときにやり直すと、何も変えずに同じ state を返す", () => {
+    const state: EditorState = {
+      map: createMap(3, 2),
+      selectedTile: 2,
+      past: [],
+      future: [],
+    };
+    const result = editorReducer(state, { type: "redo" });
+    expect(result).toBe(state);
+  });
 });

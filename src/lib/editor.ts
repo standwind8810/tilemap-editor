@@ -10,7 +10,8 @@ export interface EditorState {
 export type EditorAction =
   | { type: "paint"; x: number; y: number }
   | { type: "select"; tile: TileId }
-  | { type: "undo" };
+  | { type: "undo" }
+  | { type: "redo" };
 
 export function createInitialState(): EditorState {
   return {
@@ -44,6 +45,19 @@ export function editorReducer(
       selectedTile: state.selectedTile,
       past: state.past.slice(0, -1),
       future: [...state.future, state.map],
+    };
+  }
+
+  if (action.type === "redo") {
+    const next = state.future.at(-1);
+    if (next === undefined) {
+      return state;
+    }
+    return {
+      map: next,
+      selectedTile: state.selectedTile,
+      past: [...state.past, state.map],
+      future: state.future.slice(0, -1),
     };
   }
 
