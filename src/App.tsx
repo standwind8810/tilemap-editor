@@ -11,6 +11,10 @@ function App() {
     createInitialState,
   );
 
+  function startStroke() {
+    dispatch({ type: "startStroke" });
+  }
+
   function paint(x: number, y: number) {
     dispatch({ type: "paint", x, y });
   }
@@ -37,7 +41,7 @@ function App() {
       <button type="button" onClick={redo} disabled={state.future.length === 0}>
         やり直す
       </button>
-      <MapView map={state.map} onPaint={paint} />
+      <MapView map={state.map} onPaint={paint} onStartStroke={startStroke} />
     </div>
   );
 }
