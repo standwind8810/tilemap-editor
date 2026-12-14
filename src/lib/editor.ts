@@ -5,10 +5,12 @@ export interface EditorState {
   selectedTile: TileId;
 }
 
+export type EditorAction =
+  { type: "paint"; x: number; y: number } | { type: "select"; tile: TileId };
+
 export function createInitialState(): EditorState {
-  const map = createMap(10, 8);
   return {
-    map,
+    map: createMap(10, 8),
     selectedTile: 1,
   };
 }
