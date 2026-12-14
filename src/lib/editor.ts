@@ -27,8 +27,8 @@ export function editorReducer(
     return {
       map: setTile(state.map, action.x, action.y, state.selectedTile),
       selectedTile: state.selectedTile,
-      past: state.past,
-      future: state.future,
+      past: [...state.past, state.map],
+      future: [],
     };
   }
   return {

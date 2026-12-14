@@ -43,4 +43,17 @@ describe("editorReducer", () => {
     expect(result.selectedTile).toBe(3);
     expect(result.map).toBe(state.map);
   });
+
+  test("(1, 0) を塗ると、塗る前のマップが past に積まれ、future は空になる", () => {
+    const state: EditorState = {
+      map: createMap(3, 2),
+      selectedTile: 2,
+      past: [],
+      future: [createMap(3, 2)],
+    };
+    const result = editorReducer(state, { type: "paint", x: 1, y: 0 });
+    expect(result.past.length).toBe(1);
+    expect(result.past[0]).toBe(state.map);
+    expect(result.future).toEqual([]);
+  });
 });
