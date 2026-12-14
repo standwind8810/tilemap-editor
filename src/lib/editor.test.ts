@@ -90,9 +90,8 @@ describe("editorReducer", () => {
       past: [pastMap],
       future: [],
     };
-    const result = editorReducer(editorReducer(state, { type: "undo" }), {
-      type: "redo",
-    });
+    const undone = editorReducer(state, { type: "undo" });
+    const result = editorReducer(undone, { type: "redo" });
     expect(result.map).toBe(state.map);
   });
 
