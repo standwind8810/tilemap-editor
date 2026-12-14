@@ -56,4 +56,29 @@ describe("editorReducer", () => {
     expect(result.past[0]).toBe(state.map);
     expect(result.future).toEqual([]);
   });
+
+  test("past が1つあるときに元に戻すと、そのマップに戻り、戻す前のマップが future に積まれる", () => {
+    const pastMap = createMap(3, 2);
+    const state: EditorState = {
+      map: createMap(3, 2),
+      selectedTile: 2,
+      past: [pastMap],
+      future: [],
+    };
+    const result = editorReducer(state, { type: "undo" });
+    expect(result.map).toBe(pastMap);
+    expect(result.past).toEqual([]);
+    expect(result.future).toEqual([state.map]);
+  });
+
+  test("past が空のときに元に戻すと、何も変えずに同じ state を返す", () => {
+    const state: EditorState = {
+      map: createMap(3, 2),
+      selectedTile: 2,
+      past: [],
+      future: [],
+    };
+    const result = editorReducer(state, { type: "undo" });
+    expect(result).toBe(state);
+  });
 });
