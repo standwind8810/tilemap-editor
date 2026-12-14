@@ -4,9 +4,10 @@ import type { TileMap } from "../lib/tilemap";
 interface MapViewProps {
   map: TileMap;
   onPaint: (x: number, y: number) => void;
+  onStartStroke: () => void;
 }
 
-export function MapView({ map, onPaint }: MapViewProps) {
+export function MapView({ map, onPaint, onStartStroke }: MapViewProps) {
   const [isPressing, setIsPressing] = useState(false);
 
   return (
@@ -22,6 +23,7 @@ export function MapView({ map, onPaint }: MapViewProps) {
               className={`cell tile-${tile}`}
               onMouseDown={() => {
                 setIsPressing(true);
+                onStartStroke();
                 onPaint(x, y);
               }}
               onMouseEnter={() => {

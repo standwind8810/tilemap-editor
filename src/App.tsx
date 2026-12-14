@@ -1,20 +1,47 @@
-import { useState } from "react";
+import { useReducer } from "react";
 import { MapView } from "./components/MapView";
-import { createMap, setTile } from "./lib/tilemap";
 import { Palette } from "./components/Palette";
+import { createInitialState, editorReducer } from "./lib/editor";
+import type { TileId } from "./lib/tilemap";
 
 function App() {
-  const [map, setMap] = useState(() => createMap(10, 8));
-  const [selectedTile, setSelectedTile] = useState(1);
+  const [state, dispatch] = useReducer(
+    editorReducer,
+    undefined,
+    createInitialState,
+  );
+
+  function startStroke() {
+    dispatch({ type: "startStroke" });
+  }
 
   function paint(x: number, y: number) {
-    setMap(setTile(map, x, y, selectedTile));
+    dispatch({ type: "paint", x, y });
   }
+
+  function select(tile: TileId) {
+    dispatch({ type: "select", tile });
+  }
+
+  function undo() {
+    dispatch({ type: "undo" });
+  }
+
+  function redo() {
+    dispatch({ type: "redo" });
+  }
+
   return (
     <div>
       <h1>Tilemap Editor</h1>
-      <Palette selectedTile={selectedTile} onSelect={setSelectedTile} />
-      <MapView map={map} onPaint={paint} />
+      <Palette selectedTile={state.selectedTile} onSelect={select} />
+      <button type="button" onClick={undo} disabled={state.past.length === 0}>
+        元に戻す
+      </button>
+      <button type="button" onClick={redo} disabled={state.future.length === 0}>
+        やり直す
+      </button>
+      <MapView map={state.map} onPaint={paint} onStartStroke={startStroke} />
     </div>
   );
 }
