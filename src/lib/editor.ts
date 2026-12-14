@@ -3,6 +3,8 @@ import { type TileMap, type TileId, createMap, setTile } from "./tilemap";
 export interface EditorState {
   map: TileMap;
   selectedTile: TileId;
+  past: TileMap[];
+  future: TileMap[];
 }
 
 export type EditorAction =
@@ -12,6 +14,8 @@ export function createInitialState(): EditorState {
   return {
     map: createMap(10, 8),
     selectedTile: 1,
+    past: [],
+    future: [],
   };
 }
 
@@ -23,10 +27,14 @@ export function editorReducer(
     return {
       map: setTile(state.map, action.x, action.y, state.selectedTile),
       selectedTile: state.selectedTile,
+      past: state.past,
+      future: state.future,
     };
   }
   return {
     map: state.map,
     selectedTile: action.tile,
+    past: state.past,
+    future: state.future,
   };
 }

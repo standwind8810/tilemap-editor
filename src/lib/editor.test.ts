@@ -4,7 +4,12 @@ import { createMap } from "./tilemap";
 
 describe("editorReducer", () => {
   test("(1, 0) を塗ると、そのマスだけ選んでいる種類になり、selectedTile は変わらない", () => {
-    const state: EditorState = { map: createMap(3, 2), selectedTile: 2 };
+    const state: EditorState = {
+      map: createMap(3, 2),
+      selectedTile: 2,
+      past: [],
+      future: [],
+    };
     const result = editorReducer(state, { type: "paint", x: 1, y: 0 });
     expect(result.map.tiles).toEqual([
       [0, 2, 0],
@@ -14,7 +19,12 @@ describe("editorReducer", () => {
   });
 
   test("(1, 0) を塗っても、元の state.map は変わらない", () => {
-    const state: EditorState = { map: createMap(3, 2), selectedTile: 2 };
+    const state: EditorState = {
+      map: createMap(3, 2),
+      selectedTile: 2,
+      past: [],
+      future: [],
+    };
     editorReducer(state, { type: "paint", x: 1, y: 0 });
     expect(state.map.tiles).toEqual([
       [0, 0, 0],
@@ -23,7 +33,12 @@ describe("editorReducer", () => {
   });
 
   test("3 を選ぶと、selectedTile が 3 になり、map は元と同じオブジェクトのまま", () => {
-    const state: EditorState = { map: createMap(3, 2), selectedTile: 2 };
+    const state: EditorState = {
+      map: createMap(3, 2),
+      selectedTile: 2,
+      past: [],
+      future: [],
+    };
     const result = editorReducer(state, { type: "select", tile: 3 });
     expect(result.selectedTile).toBe(3);
     expect(result.map).toBe(state.map);
