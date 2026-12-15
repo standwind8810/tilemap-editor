@@ -54,3 +54,15 @@ export function isTileMap(value: unknown): value is TileMap {
   }
   return true;
 }
+
+export function parseMap(text: string): TileMap | null {
+  try {
+    const data: unknown = JSON.parse(text);
+    if (isTileMap(data)) {
+      return data;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}

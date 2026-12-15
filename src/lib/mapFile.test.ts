@@ -1,5 +1,5 @@
 import { describe, test, expect } from "vitest";
-import { isTileMap } from "./mapFile";
+import { isTileMap, parseMap } from "./mapFile";
 import { createMap } from "./tilemap";
 
 describe("isTileMap", () => {
@@ -91,5 +91,23 @@ describe("isTileMap", () => {
 
   test("height が 0 なら false", () => {
     expect(isTileMap({ width: 3, height: 0, tiles: [] })).toBe(false);
+  });
+});
+
+describe("parseMap", () => {
+  test("保存した文字列を読み込むと、元のマップと同じ中身になる", () => {
+    expect(parseMap(JSON.stringify(createMap(3, 2)))).toEqual(createMap(3, 2));
+  });
+
+  test("壊れた JSON なら null", () => {
+    expect(parseMap("{")).toBe(null);
+  });
+
+  test("マップの形でない JSON なら null", () => {
+    expect(parseMap("[1, 2]")).toBe(null);
+  });
+
+  test("JSON の null なら null", () => {
+    expect(parseMap("null")).toBe(null);
   });
 });
