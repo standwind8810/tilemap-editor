@@ -117,4 +117,23 @@ describe("editorReducer", () => {
     const result = editorReducer(state, { type: "redo" });
     expect(result).toBe(state);
   });
+
+  test("読み込むと、map が読み込んだマップになり、前のマップが past に積まれて future は空になり、selectedTile は変わらない", () => {
+    const state: EditorState = {
+      map: createMap(3, 2),
+      selectedTile: 2,
+      past: [createMap(1, 1)],
+      future: [createMap(4, 4)],
+    };
+    const mapData = { width: 2, height: 1, tiles: [[0, 1]] };
+    const result = editorReducer(state, {
+      type: "load",
+      map: mapData,
+    });
+
+    expect(result.map).toBe(mapData);
+    expect(result.past).toEqual([...state.past, state.map]);
+    expect(result.future).toEqual([]);
+    expect(result.selectedTile).toBe(state.selectedTile);
+  });
 });

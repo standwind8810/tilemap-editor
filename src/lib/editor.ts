@@ -12,7 +12,8 @@ export type EditorAction =
   | { type: "paint"; x: number; y: number }
   | { type: "select"; tile: TileId }
   | { type: "undo" }
-  | { type: "redo" };
+  | { type: "redo" }
+  | { type: "load"; map: TileMap };
 
 export function createInitialState(): EditorState {
   return {
@@ -67,6 +68,15 @@ export function editorReducer(
       selectedTile: state.selectedTile,
       past: [...state.past, state.map],
       future: state.future.slice(0, -1),
+    };
+  }
+
+  if (action.type === "load") {
+    return {
+      map: action.map,
+      selectedTile: state.selectedTile,
+      past: [...state.past, state.map],
+      future: [],
     };
   }
 
