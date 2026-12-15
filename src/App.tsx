@@ -1,4 +1,5 @@
-import { useReducer } from "react";
+import { useReducer, type ChangeEvent } from "react";
+import { parseMap } from "./lib/mapFile";
 import { MapView } from "./components/MapView";
 import { Palette } from "./components/Palette";
 import { createInitialState, editorReducer } from "./lib/editor";
@@ -42,6 +43,21 @@ function App() {
     URL.revokeObjectURL(url);
   }
 
+  async function loadFile(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (file === undefined) {
+      return;
+    }
+    const text = await file.text();
+    const result = parseMap(text);
+    if (result === null) {
+      alert("読み込めませんでした");
+      return;
+    }
+    dispatch({ type: "load", map: result });
+  }
+
   return (
     <div>
       <h1>Tilemap Editor</h1>
@@ -55,6 +71,14 @@ function App() {
       <button type="button" onClick={save}>
         保存
       </button>
+      <label>
+        読み込む
+        <input
+          type="file"
+          accept=".json,application/json"
+          onChange={loadFile}
+        />
+      </label>
       <MapView map={state.map} onPaint={paint} onStartStroke={startStroke} />
     </div>
   );
