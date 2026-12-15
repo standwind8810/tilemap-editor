@@ -31,6 +31,17 @@ function App() {
     dispatch({ type: "redo" });
   }
 
+  function save() {
+    const text = JSON.stringify(state.map);
+    const blob = new Blob([text], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "tilemap.json";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <div>
       <h1>Tilemap Editor</h1>
@@ -40,6 +51,9 @@ function App() {
       </button>
       <button type="button" onClick={redo} disabled={state.future.length === 0}>
         やり直す
+      </button>
+      <button type="button" onClick={save}>
+        保存
       </button>
       <MapView map={state.map} onPaint={paint} onStartStroke={startStroke} />
     </div>
