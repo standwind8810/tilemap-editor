@@ -42,7 +42,7 @@ function App() {
     dispatch({ type: "redo" });
   }
 
-  function add() {
+  function addType() {
     dispatch({ type: "addTileType" });
   }
 
@@ -90,7 +90,7 @@ function App() {
       />
       <button
         type="button"
-        onClick={add}
+        onClick={addType}
         disabled={state.tileCount === TILE_COLORS.length}
       >
         種類を追加
