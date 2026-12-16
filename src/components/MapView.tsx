@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { TileMap } from "../lib/tilemap";
+import { WHEEL_THRESHOLD } from "../lib/zoom";
 
 interface MapViewProps {
   map: TileMap;
@@ -19,17 +20,20 @@ export function MapView({
   onShrink,
 }: MapViewProps) {
   const [isPressing, setIsPressing] = useState(false);
+  const wheelTotal = useRef(0);
 
   return (
     <div
       onMouseUp={() => setIsPressing(false)}
       onMouseLeave={() => setIsPressing(false)}
       onWheel={(event) => {
-        if (event.deltaY < 0) {
+        wheelTotal.current += event.deltaY;
+        if (wheelTotal.current <= -WHEEL_THRESHOLD) {
           onEnlarge();
-        }
-        if (event.deltaY > 0) {
+          wheelTotal.current = 0;
+        } else if (wheelTotal.current >= WHEEL_THRESHOLD) {
           onShrink();
+          wheelTotal.current = 0;
         }
       }}
     >
