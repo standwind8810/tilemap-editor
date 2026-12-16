@@ -1,3 +1,5 @@
+import { TILE_COLORS } from "../lib/tiles";
+
 interface PaletteProps {
   selectedTile: number;
   onSelect: (tile: number) => void;
@@ -13,10 +15,9 @@ export function Palette({ selectedTile, onSelect }: PaletteProps) {
           key={tile}
           onClick={() => onSelect(tile)}
           className={
-            tile === selectedTile
-              ? `palette-button tile-${tile} selected`
-              : `palette-button tile-${tile}`
+            tile === selectedTile ? "palette-button selected" : "palette-button"
           }
+          style={{ background: TILE_COLORS[tile] }}
         >
           {tile}
         </button>
