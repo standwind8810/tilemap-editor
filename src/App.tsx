@@ -1,9 +1,16 @@
-import { useReducer, type ChangeEvent } from "react";
+import { useReducer, useState, type ChangeEvent } from "react";
 import { parseMap } from "./lib/mapFile";
 import { MapView } from "./components/MapView";
 import { Palette } from "./components/Palette";
 import { createInitialState, editorReducer } from "./lib/editor";
 import type { TileId } from "./lib/tilemap";
+import {
+  DEFAULT_CELL_SIZE,
+  MAX_CELL_SIZE,
+  MIN_CELL_SIZE,
+  zoomIn,
+  zoomOut,
+} from "./lib/zoom";
 
 function App() {
   const [state, dispatch] = useReducer(
@@ -11,6 +18,8 @@ function App() {
     undefined,
     createInitialState,
   );
+
+  const [cellSize, setCellSize] = useState(DEFAULT_CELL_SIZE);
 
   function startStroke() {
     dispatch({ type: "startStroke" });
@@ -58,6 +67,14 @@ function App() {
     dispatch({ type: "load", map: result });
   }
 
+  function enlarge() {
+    setCellSize(zoomIn(cellSize));
+  }
+
+  function shrink() {
+    setCellSize(zoomOut(cellSize));
+  }
+
   return (
     <div>
       <h1>Tilemap Editor</h1>
@@ -79,7 +96,28 @@ function App() {
           onChange={loadFile}
         />
       </label>
-      <MapView map={state.map} onPaint={paint} onStartStroke={startStroke} />
+      <button
+        type="button"
+        onClick={enlarge}
+        disabled={cellSize === MAX_CELL_SIZE}
+      >
+        拡大
+      </button>
+      <button
+        type="button"
+        onClick={shrink}
+        disabled={cellSize === MIN_CELL_SIZE}
+      >
+        縮小
+      </button>
+      <MapView
+        map={state.map}
+        onPaint={paint}
+        onStartStroke={startStroke}
+        cellSize={cellSize}
+        onEnlarge={enlarge}
+        onShrink={shrink}
+      />
     </div>
   );
 }
