@@ -5,9 +5,15 @@ interface MapViewProps {
   map: TileMap;
   onPaint: (x: number, y: number) => void;
   onStartStroke: () => void;
+  cellSize: number;
 }
 
-export function MapView({ map, onPaint, onStartStroke }: MapViewProps) {
+export function MapView({
+  map,
+  onPaint,
+  onStartStroke,
+  cellSize,
+}: MapViewProps) {
   const [isPressing, setIsPressing] = useState(false);
 
   return (
@@ -31,6 +37,7 @@ export function MapView({ map, onPaint, onStartStroke }: MapViewProps) {
                   onPaint(x, y);
                 }
               }}
+              style={{ width: cellSize, height: cellSize }}
             >
               {tile}
             </div>
