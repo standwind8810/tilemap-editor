@@ -92,6 +92,14 @@ describe("isTileMap", () => {
   test("height が 0 なら false", () => {
     expect(isTileMap({ width: 3, height: 0, tiles: [] })).toBe(false);
   });
+
+  test("マスの値が 7（色の数 - 1）なら true", () => {
+    expect(isTileMap({ width: 2, height: 1, tiles: [[0, 7]] })).toBe(true);
+  });
+
+  test("マスの値が 8（色の数）なら false", () => {
+    expect(isTileMap({ width: 2, height: 1, tiles: [[0, 8]] })).toBe(false);
+  });
 });
 
 describe("parseMap", () => {
