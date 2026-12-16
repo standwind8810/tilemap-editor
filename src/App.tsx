@@ -67,6 +67,14 @@ function App() {
     dispatch({ type: "load", map: result });
   }
 
+  function enlarge() {
+    setCellSize(zoomIn(cellSize));
+  }
+
+  function shrink() {
+    setCellSize(zoomOut(cellSize));
+  }
+
   return (
     <div>
       <h1>Tilemap Editor</h1>
@@ -90,14 +98,14 @@ function App() {
       </label>
       <button
         type="button"
-        onClick={() => setCellSize(zoomIn(cellSize))}
+        onClick={enlarge}
         disabled={cellSize === MAX_CELL_SIZE}
       >
         拡大
       </button>
       <button
         type="button"
-        onClick={() => setCellSize(zoomOut(cellSize))}
+        onClick={shrink}
         disabled={cellSize === MIN_CELL_SIZE}
       >
         縮小
@@ -107,6 +115,8 @@ function App() {
         onPaint={paint}
         onStartStroke={startStroke}
         cellSize={cellSize}
+        onEnlarge={enlarge}
+        onShrink={shrink}
       />
     </div>
   );

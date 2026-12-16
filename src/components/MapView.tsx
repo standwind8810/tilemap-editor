@@ -6,6 +6,8 @@ interface MapViewProps {
   onPaint: (x: number, y: number) => void;
   onStartStroke: () => void;
   cellSize: number;
+  onEnlarge: () => void;
+  onShrink: () => void;
 }
 
 export function MapView({
@@ -13,6 +15,8 @@ export function MapView({
   onPaint,
   onStartStroke,
   cellSize,
+  onEnlarge,
+  onShrink,
 }: MapViewProps) {
   const [isPressing, setIsPressing] = useState(false);
 
@@ -20,6 +24,14 @@ export function MapView({
     <div
       onMouseUp={() => setIsPressing(false)}
       onMouseLeave={() => setIsPressing(false)}
+      onWheel={(event) => {
+        if (event.deltaY < 0) {
+          onEnlarge();
+        }
+        if (event.deltaY > 0) {
+          onShrink();
+        }
+      }}
     >
       {map.tiles.map((row, y) => (
         <div key={y} className="row">
