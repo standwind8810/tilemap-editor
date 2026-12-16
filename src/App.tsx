@@ -78,7 +78,11 @@ function App() {
   return (
     <div>
       <h1>Tilemap Editor</h1>
-      <Palette selectedTile={state.selectedTile} onSelect={select} />
+      <Palette
+        selectedTile={state.selectedTile}
+        onSelect={select}
+        tileCount={state.tileCount}
+      />
       <button type="button" onClick={undo} disabled={state.past.length === 0}>
         元に戻す
       </button>

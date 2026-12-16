@@ -1,6 +1,7 @@
 import { describe, test, expect } from "vitest";
-import { editorReducer, type EditorState } from "./editor";
+import { createInitialState, editorReducer, type EditorState } from "./editor";
 import { createMap } from "./tilemap";
+import { INITIAL_TILE_COUNT } from "./tiles";
 
 describe("editorReducer", () => {
   test("描き始めると、今のマップが past に積まれて future は空になり、map は変わらない", () => {
@@ -9,6 +10,7 @@ describe("editorReducer", () => {
       selectedTile: 2,
       past: [],
       future: [createMap(3, 2)],
+      tileCount: INITIAL_TILE_COUNT,
     };
     const result = editorReducer(state, { type: "startStroke" });
     expect(result.past).toEqual([state.map]);
@@ -22,6 +24,7 @@ describe("editorReducer", () => {
       selectedTile: 2,
       past: [],
       future: [],
+      tileCount: INITIAL_TILE_COUNT,
     };
     const result = editorReducer(state, { type: "paint", x: 1, y: 0 });
     expect(result.map.tiles).toEqual([
@@ -37,6 +40,7 @@ describe("editorReducer", () => {
       selectedTile: 2,
       past: [],
       future: [],
+      tileCount: INITIAL_TILE_COUNT,
     };
     editorReducer(state, { type: "paint", x: 1, y: 0 });
     expect(state.map.tiles).toEqual([
@@ -51,6 +55,7 @@ describe("editorReducer", () => {
       selectedTile: 2,
       past: [],
       future: [],
+      tileCount: INITIAL_TILE_COUNT,
     };
     const result = editorReducer(state, { type: "paint", x: 1, y: 0 });
     expect(result.past).toBe(state.past);
@@ -63,6 +68,7 @@ describe("editorReducer", () => {
       selectedTile: 2,
       past: [],
       future: [],
+      tileCount: INITIAL_TILE_COUNT,
     };
     const result = editorReducer(state, { type: "select", tile: 3 });
     expect(result.selectedTile).toBe(3);
@@ -76,6 +82,7 @@ describe("editorReducer", () => {
       selectedTile: 2,
       past: [pastMap],
       future: [],
+      tileCount: INITIAL_TILE_COUNT,
     };
     const result = editorReducer(state, { type: "undo" });
     expect(result.map).toBe(pastMap);
@@ -89,6 +96,7 @@ describe("editorReducer", () => {
       selectedTile: 2,
       past: [],
       future: [],
+      tileCount: INITIAL_TILE_COUNT,
     };
     const result = editorReducer(state, { type: "undo" });
     expect(result).toBe(state);
@@ -101,6 +109,7 @@ describe("editorReducer", () => {
       selectedTile: 2,
       past: [pastMap],
       future: [],
+      tileCount: INITIAL_TILE_COUNT,
     };
     const undone = editorReducer(state, { type: "undo" });
     const result = editorReducer(undone, { type: "redo" });
@@ -113,6 +122,7 @@ describe("editorReducer", () => {
       selectedTile: 2,
       past: [],
       future: [],
+      tileCount: INITIAL_TILE_COUNT,
     };
     const result = editorReducer(state, { type: "redo" });
     expect(result).toBe(state);
@@ -124,6 +134,7 @@ describe("editorReducer", () => {
       selectedTile: 2,
       past: [createMap(1, 1)],
       future: [createMap(4, 4)],
+      tileCount: INITIAL_TILE_COUNT,
     };
     const mapData = { width: 2, height: 1, tiles: [[0, 1]] };
     const result = editorReducer(state, {
@@ -135,5 +146,47 @@ describe("editorReducer", () => {
     expect(result.past).toEqual([...state.past, state.map]);
     expect(result.future).toEqual([]);
     expect(result.selectedTile).toBe(state.selectedTile);
+  });
+
+  test("はじめの種類の数は 4", () => {
+    const state: EditorState = createInitialState();
+    expect(state.tileCount).toBe(4);
+  });
+
+  test("種類を追加すると、tileCount が 4 から 5 になる", () => {
+    const state: EditorState = {
+      map: createMap(3, 2),
+      selectedTile: 2,
+      past: [],
+      future: [],
+      tileCount: 4,
+    };
+    const result = editorReducer(state, { type: "addTileType" });
+    expect(result.tileCount).toBe(5);
+  });
+
+  test("上限の 8 では、種類を追加しても tileCount は 8 のまま", () => {
+    const state: EditorState = {
+      map: createMap(3, 2),
+      selectedTile: 2,
+      past: [],
+      future: [],
+      tileCount: 8,
+    };
+    const result = editorReducer(state, { type: "addTileType" });
+    expect(result.tileCount).toBe(8);
+  });
+
+  test("種類を追加しても、past と future は変わらない", () => {
+    const state: EditorState = {
+      map: createMap(3, 2),
+      selectedTile: 2,
+      past: [createMap(1, 1)],
+      future: [createMap(4, 4)],
+      tileCount: INITIAL_TILE_COUNT,
+    };
+    const result = editorReducer(state, { type: "addTileType" });
+    expect(result.past).toBe(state.past);
+    expect(result.future).toBe(state.future);
   });
 });

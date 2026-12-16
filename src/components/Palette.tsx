@@ -3,10 +3,11 @@ import { TILE_COLORS } from "../lib/tiles";
 interface PaletteProps {
   selectedTile: number;
   onSelect: (tile: number) => void;
+  tileCount: number;
 }
 
-export function Palette({ selectedTile, onSelect }: PaletteProps) {
-  const tiles = [0, 1, 2, 3];
+export function Palette({ selectedTile, onSelect, tileCount }: PaletteProps) {
+  const tiles = Array.from({ length: tileCount }, (_, i) => i);
   return (
     <div>
       {tiles.map((tile) => (
