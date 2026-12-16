@@ -11,6 +11,7 @@ import {
   zoomIn,
   zoomOut,
 } from "./lib/zoom";
+import { TILE_COLORS } from "./lib/tiles";
 
 function App() {
   const [state, dispatch] = useReducer(
@@ -39,6 +40,10 @@ function App() {
 
   function redo() {
     dispatch({ type: "redo" });
+  }
+
+  function add() {
+    dispatch({ type: "addTileType" });
   }
 
   function save() {
@@ -83,6 +88,13 @@ function App() {
         onSelect={select}
         tileCount={state.tileCount}
       />
+      <button
+        type="button"
+        onClick={add}
+        disabled={state.tileCount === TILE_COLORS.length}
+      >
+        種類を追加
+      </button>
       <button type="button" onClick={undo} disabled={state.past.length === 0}>
         元に戻す
       </button>
