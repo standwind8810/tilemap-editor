@@ -148,6 +148,54 @@ describe("editorReducer", () => {
     expect(result.selectedTile).toBe(state.selectedTile);
   });
 
+  test("読み込んだマップの最大が 2 なら、tileCount は 4 のまま", () => {
+    const state: EditorState = {
+      map: createMap(3, 2),
+      selectedTile: 2,
+      past: [],
+      future: [],
+      tileCount: 4,
+    };
+    const result = editorReducer(state, {
+      type: "load",
+      map: { width: 2, height: 1, tiles: [[2, 0]] },
+    });
+
+    expect(result.tileCount).toBe(4);
+  });
+
+  test("読み込んだマップの最大が 6 なら、tileCount は 7 になる", () => {
+    const state: EditorState = {
+      map: createMap(3, 2),
+      selectedTile: 2,
+      past: [],
+      future: [],
+      tileCount: 4,
+    };
+    const result = editorReducer(state, {
+      type: "load",
+      map: { width: 2, height: 1, tiles: [[6, 0]] },
+    });
+
+    expect(result.tileCount).toBe(7);
+  });
+
+  test("読み込んだマップの最大が今の種類の数より小さくても、tileCount は減らない", () => {
+    const state: EditorState = {
+      map: createMap(3, 2),
+      selectedTile: 2,
+      past: [],
+      future: [],
+      tileCount: 6,
+    };
+    const result = editorReducer(state, {
+      type: "load",
+      map: { width: 2, height: 1, tiles: [[2, 0]] },
+    });
+
+    expect(result.tileCount).toBe(6);
+  });
+
   test("はじめの種類の数は 4", () => {
     const state: EditorState = createInitialState();
     expect(state.tileCount).toBe(4);

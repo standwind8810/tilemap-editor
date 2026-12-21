@@ -1,4 +1,10 @@
-import { type TileMap, type TileId, createMap, setTile } from "./tilemap";
+import {
+  type TileMap,
+  type TileId,
+  createMap,
+  setTile,
+  largestTile,
+} from "./tilemap";
 import { addTileType, INITIAL_TILE_COUNT } from "./tiles";
 
 export interface EditorState {
@@ -85,7 +91,7 @@ export function editorReducer(
       selectedTile: state.selectedTile,
       past: [...state.past, state.map],
       future: [],
-      tileCount: state.tileCount,
+      tileCount: Math.max(state.tileCount, largestTile(action.map) + 1),
     };
   }
 
