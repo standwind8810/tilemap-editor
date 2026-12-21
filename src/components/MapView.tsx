@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import type { TileMap } from "../lib/tilemap";
 import { WHEEL_THRESHOLD } from "../lib/zoom";
+import { TILE_COLORS } from "../lib/tiles";
 
 interface MapViewProps {
   map: TileMap;
@@ -42,7 +43,7 @@ export function MapView({
           {row.map((tile, x) => (
             <div
               key={x}
-              className={`cell tile-${tile}`}
+              className="cell"
               onMouseDown={() => {
                 setIsPressing(true);
                 onStartStroke();
@@ -53,7 +54,11 @@ export function MapView({
                   onPaint(x, y);
                 }
               }}
-              style={{ width: cellSize, height: cellSize }}
+              style={{
+                width: cellSize,
+                height: cellSize,
+                background: TILE_COLORS[tile],
+              }}
             >
               {tile}
             </div>

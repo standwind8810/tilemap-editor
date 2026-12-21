@@ -33,3 +33,15 @@ export function setTile(
     ),
   };
 }
+
+export function largestTile(map: TileMap): TileId {
+  let largest = 0;
+  for (const row of map.tiles) {
+    for (const tile of row) {
+      if (tile > largest) {
+        largest = tile;
+      }
+    }
+  }
+  return largest;
+}

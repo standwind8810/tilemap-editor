@@ -1,5 +1,5 @@
 import { describe, test, expect } from "vitest";
-import { createMap, setTile } from "./tilemap";
+import { createMap, largestTile, setTile } from "./tilemap";
 
 describe("createMap", () => {
   test("2行3列の配列", () => {
@@ -42,5 +42,24 @@ describe("setTile", () => {
     expect(setTile(map, 3, 0, 5)).toBe(map);
     expect(setTile(map, -1, 0, 5)).toBe(map);
     expect(setTile(map, 0, 2, 5)).toBe(map);
+  });
+});
+
+describe("largestTile", () => {
+  test("全部 0 のマップなら 0", () => {
+    expect(largestTile({ width: 2, height: 1, tiles: [[0, 0]] })).toBe(0);
+  });
+
+  test("一番大きい値が最初の行になくても見つける", () => {
+    expect(
+      largestTile({
+        width: 2,
+        height: 2,
+        tiles: [
+          [0, 2],
+          [6, 1],
+        ],
+      }),
+    ).toBe(6);
   });
 });

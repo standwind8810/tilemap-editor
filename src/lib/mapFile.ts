@@ -1,4 +1,5 @@
 import type { TileMap } from "./tilemap";
+import { TILE_COLORS } from "./tiles";
 
 export function isTileMap(value: unknown): value is TileMap {
   if (typeof value !== "object" || value === null) {
@@ -48,6 +49,9 @@ export function isTileMap(value: unknown): value is TileMap {
         return false;
       }
       if (!Number.isInteger(tile) || tile < 0) {
+        return false;
+      }
+      if (tile >= TILE_COLORS.length) {
         return false;
       }
     }

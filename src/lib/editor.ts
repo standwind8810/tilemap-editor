@@ -1,10 +1,18 @@
-import { type TileMap, type TileId, createMap, setTile } from "./tilemap";
+import {
+  type TileMap,
+  type TileId,
+  createMap,
+  setTile,
+  largestTile,
+} from "./tilemap";
+import { addTileType, INITIAL_TILE_COUNT } from "./tiles";
 
 export interface EditorState {
   map: TileMap;
   selectedTile: TileId;
   past: TileMap[];
   future: TileMap[];
+  tileCount: number;
 }
 
 export type EditorAction =
@@ -13,7 +21,8 @@ export type EditorAction =
   | { type: "select"; tile: TileId }
   | { type: "undo" }
   | { type: "redo" }
-  | { type: "load"; map: TileMap };
+  | { type: "load"; map: TileMap }
+  | { type: "addTileType" };
 
 export function createInitialState(): EditorState {
   return {
@@ -21,6 +30,7 @@ export function createInitialState(): EditorState {
     selectedTile: 1,
     past: [],
     future: [],
+    tileCount: INITIAL_TILE_COUNT,
   };
 }
 
@@ -34,6 +44,7 @@ export function editorReducer(
       selectedTile: state.selectedTile,
       past: [...state.past, state.map],
       future: [],
+      tileCount: state.tileCount,
     };
   }
   if (action.type === "paint") {
@@ -42,6 +53,7 @@ export function editorReducer(
       selectedTile: state.selectedTile,
       past: state.past,
       future: state.future,
+      tileCount: state.tileCount,
     };
   }
 
@@ -55,6 +67,7 @@ export function editorReducer(
       selectedTile: state.selectedTile,
       past: state.past.slice(0, -1),
       future: [...state.future, state.map],
+      tileCount: state.tileCount,
     };
   }
 
@@ -68,6 +81,7 @@ export function editorReducer(
       selectedTile: state.selectedTile,
       past: [...state.past, state.map],
       future: state.future.slice(0, -1),
+      tileCount: state.tileCount,
     };
   }
 
@@ -77,6 +91,17 @@ export function editorReducer(
       selectedTile: state.selectedTile,
       past: [...state.past, state.map],
       future: [],
+      tileCount: Math.max(state.tileCount, largestTile(action.map) + 1),
+    };
+  }
+
+  if (action.type === "addTileType") {
+    return {
+      map: state.map,
+      selectedTile: state.selectedTile,
+      past: state.past,
+      future: state.future,
+      tileCount: addTileType(state.tileCount),
     };
   }
 
@@ -85,5 +110,6 @@ export function editorReducer(
     selectedTile: action.tile,
     past: state.past,
     future: state.future,
+    tileCount: state.tileCount,
   };
 }
