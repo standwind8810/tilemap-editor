@@ -4,7 +4,7 @@
 
 作ったマップは、別に作る予定の C++ の 2D ゲームで読み込んで遊べるようにします。
 
-> 作成中です。今は土台（ビルド・テスト・CI の設定）だけがあります。
+公開しているページ：https://standwind8810.github.io/tilemap-editor/
 
 ## 使っている技術
 
@@ -14,7 +14,7 @@
 - Vitest（テスト）
 - ESLint（lint）
 - Prettier（整形）
-- GitHub Actions（CI）
+- GitHub Actions（CI と GitHub Pages への自動公開）
 
 ## 必要なもの
 
@@ -29,7 +29,7 @@ npm install
 npm run dev
 ```
 
-ブラウザで http://localhost:5173/ を開きます。
+ブラウザで http://localhost:5173/tilemap-editor/ を開きます。
 
 ## コマンド
 
